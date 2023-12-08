@@ -30,6 +30,7 @@ Plug 'tpope/vim-sensible'
 Plug 'rstacruz/vim-opinion'
 
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
+Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 
 " List ends here. Plugins become visible to Vim after this call.
 call plug#end()
