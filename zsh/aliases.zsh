@@ -17,7 +17,7 @@ alias vi='nvim'
 alias shabu='nvim'
 
 # EDIT various dotfiles
-alias av='nvim $home/vim/init.vim' 	 #edit vimrc
+alias av='nvim ~/.config/nvim' 	 #edit vimrc
 alias ad='nvim .envrc'			 #edit local envrc file for project
 
 # MISC
@@ -37,6 +37,7 @@ alias gdmb='git branch --merged | grep -v "\*" | xargs -n 1 git branch -d'
 alias gpo='git pull origin'
 alias gplr='git pull --rebase'
 alias gorm='git pull origin main'
+alias gorma='git pull origin master'
 gip() { git archive --format=zip -o $1.zip HEAD }
 
 # RUBY
@@ -65,6 +66,7 @@ alias yeet='git push origin $(git rev-parse --abbrev-ref HEAD)'
 alias yolo='git push origin --force-with-lease $(git rev-parse --abbrev-ref HEAD)'
 
 alias updatemain='git pull origin main && bundle'
+alias update='git pull origin master'
 
 # ELIXIR
 alias mdgmc='mix deps.get && mix compile'
