@@ -1,7 +1,37 @@
 # Most of these are copied from https://github.com/skwp/dotfiles/blob/4f96ebb0aced3730e2ae276cc7053f0d8e611a60/zsh/aliases.zsh
 #
 
-home=$HOME/Projects/neodotfiles
+home=${DOTHOME:-$HOME/Projects/neodotfiles}
+
+# CROSS-PLATFORM shims: give Linux/WSL the macOS pbcopy/pbpaste/open commands
+if [[ "$DOT_OS" == wsl ]]; then
+  # wl-clipboard (via WSLg) handles unicode properly; clip.exe is the fallback
+  if (( $+commands[wl-copy] )) && [[ -n "$WAYLAND_DISPLAY" ]]; then
+    pbcopy()  { wl-copy "$@" }
+    pbpaste() { wl-paste --no-newline "$@" }
+  else
+    pbcopy()  { clip.exe }
+    pbpaste() { powershell.exe -NoProfile -Command Get-Clipboard | tr -d '\r' }
+  fi
+  if (( $+commands[wslview] )); then
+    open() { wslview "$@" }
+  else
+    open() { explorer.exe "${@:-.}" }
+  fi
+elif [[ "$DOT_OS" == linux ]]; then
+  if [[ -n "$WAYLAND_DISPLAY" ]]; then
+    pbcopy()  { wl-copy "$@" }
+    pbpaste() { wl-paste --no-newline "$@" }
+  else
+    pbcopy()  { xclip -selection clipboard "$@" }
+    pbpaste() { xclip -selection clipboard -o "$@" }
+  fi
+  open() { xdg-open "$@" }
+fi
+
+# Debian/Ubuntu name these differently
+(( $+commands[batcat] && ! $+commands[bat] )) && alias bat='batcat'
+(( $+commands[fdfind] && ! $+commands[fd] )) && alias fd='fdfind'
 
 # ZSH
 alias ak='nvim $HOME/.config/kitty/kitty.conf'  #edit kitty.conf
@@ -21,7 +51,11 @@ alias av='nvim ~/.config/nvim' 	 #edit vimrc
 alias ad='nvim .envrc'			 #edit local envrc file for project
 
 # MISC
-alias ls='ls -G' # colorized ls OSX
+if [[ "$DOT_OS" == macos ]]; then
+  alias ls='ls -G'            # colorized ls (BSD)
+else
+  alias ls='ls --color=auto'  # colorized ls (GNU)
+fi
 
 # GIT
 alias gl="git log --graph --pretty=format:'%Cred%h%Creset %C(yellow)%d%Creset %s %Cgreen(%cr) %Cblue<%an>' --abbrev-commit"

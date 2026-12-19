@@ -1,8 +1,6 @@
 call plug#begin('~/.vim/plugged')
 
 " Declare the list of plugins.
-" This should be where fzf is /opt/homebrew/ is for M1
-Plug '/opt/homebrew/bin/fzf'
 Plug 'nanotee/zoxide.vim'
 Plug 'AndrewRadev/splitjoin.vim'
 Plug 'ck3g/vim-change-hash-syntax'
@@ -77,9 +75,10 @@ nnoremap ,g :Git<cr>
 " From YADR
 " copy current filename into system clipboard - mnemonic: (c)urrent(f)ilename
 " this is helpful to paste someone the path you're looking at
-nnoremap <silent> ,cf :let @* = expand("%:~")<CR>
-nnoremap <silent> ,cr :let @* = expand("%")<CR>
-nnoremap <silent> ,cn :let @* = expand("%:t")<CR>
+" @+ is the system clipboard everywhere (on Linux @* is the X11 primary selection)
+nnoremap <silent> ,cf :let @+ = expand("%:~")<CR>
+nnoremap <silent> ,cr :let @+ = expand("%")<CR>
+nnoremap <silent> ,cn :let @+ = expand("%:t")<CR>
 
 " From YADR: (clears search highlighting)
 nmap <silent> // :nohlsearch<CR>

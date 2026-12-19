@@ -1,0 +1,31 @@
+# Solarized Dark Higher Contrast, as tweaked in kitty/current-theme.conf
+background = #001e26
+foreground = #9bc1c2
+cursor-color = #f34a00
+selection-foreground = #001e26
+selection-background = #003747
+
+# black (your override: blue / violet instead of the original #002731 / #006388)
+palette = 0=#268bd2
+palette = 8=#6c71c4
+# red
+palette = 1=#d01b24
+palette = 9=#f4153b
+# green
+palette = 2=#6bbe6c
+palette = 10=#50ee84
+# yellow
+palette = 3=#a57705
+palette = 11=#b17e28
+# blue
+palette = 4=#2075c7
+palette = 12=#178dc7
+# magenta
+palette = 5=#c61b6e
+palette = 13=#e14d8e
+# cyan
+palette = 6=#259185
+palette = 14=#00b29e
+# white
+palette = 7=#e9e2cb
+palette = 15=#fcf4dc

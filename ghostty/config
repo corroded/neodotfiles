@@ -1,0 +1,18 @@
+# Ported from kitty/kitty.conf (the only non-default settings there were
+# fonts, size and the theme).
+# Linked to ~/.config/ghostty/config by install.sh.
+
+# --- Font (kitty: font_family / bold_font / italic_font / bold_italic_font)
+# FiraCode has no italics; kitty used other weights in their place. Same here.
+font-family = FiraCode Nerd Font Mono
+font-style = Retina
+font-style-bold = Bold
+font-style-italic = Light
+font-style-bold-italic = Medium
+
+# kitty: font_size 18.0
+font-size = 18
+
+# --- Theme (kitty: current-theme.conf, "Solarized Dark Higher Contrast"
+# with your blue/violet blacks). Lives in ghostty/themes/.
+theme = neodotfiles-solarized
