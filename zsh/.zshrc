@@ -25,6 +25,9 @@ export DOTHOME="${${(%):-%x}:A:h:h}"
 typeset -U path PATH
 path=("$HOME/.local/bin" "$HOME/bin" $path)
 
+# pi coding agent
+[[ -d "$HOME/.pi/agent/bin" ]] && path=("$HOME/.pi/agent/bin" $path)
+
 for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew "$HOME/.linuxbrew/bin/brew"; do
   if [[ -x "$_brew" ]]; then
     eval "$("$_brew" shellenv)"
@@ -51,6 +54,11 @@ for _asdf in "$HOMEBREW_PREFIX/opt/asdf/libexec/asdf.sh" "$HOME/.asdf/asdf.sh"; 
   [[ -f "$_asdf" ]] && { . "$_asdf"; break; }
 done
 unset _asdf
+
+# nvm (node, npm, and anything installed with npm -g)
+export NVM_DIR="$HOME/.nvm"
+[[ -s "$NVM_DIR/nvm.sh" ]] && . "$NVM_DIR/nvm.sh"
+[[ -s "$NVM_DIR/bash_completion" ]] && . "$NVM_DIR/bash_completion"
 
 export BUNDLER_EDITOR='nvim'
 export EDITOR='nvim'
