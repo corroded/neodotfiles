@@ -33,6 +33,17 @@ Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 " List ends here. Plugins become visible to Vim after this call.
 call plug#end()
 
+" True once a plugin has been installed (so a fresh machine doesn't error)
+function! s:has_plugin(name) abort
+  return has_key(g:plugs, a:name) && isdirectory(g:plugs[a:name].dir)
+endfunction
+
+" New machine: install any missing plugins on startup, then reload this file
+autocmd VimEnter *
+  \  if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+  \|   PlugInstall --sync | source $MYVIMRC
+  \| endif
+
 " From YADR - but looks like a common thing. Also, muscle memory
 let mapleader=","
 
@@ -161,9 +172,11 @@ set clipboard+=unnamedplus
 
 " Syntastic [recommended] settings from README
 " https://github.com/vim-syntastic/syntastic#3-recommended-settings
-set statusline+=%#warningmsg#
-set statusline+=%{SyntasticStatuslineFlag()}
-set statusline+=%*
+if s:has_plugin('syntastic')
+  set statusline+=%#warningmsg#
+  set statusline+=%{SyntasticStatuslineFlag()}
+  set statusline+=%*
+endif
 
 let g:syntastic_always_populate_loc_list = 1
 let g:syntastic_auto_loc_list = 1
@@ -175,9 +188,8 @@ let g:syntastic_aggregate_errors = 1
 let g:syntastic_ruby_checkers = ['mri']
 
 " Airline config
-set statusline+=%#warningmsg#
-set statusline+=%{SyntasticStatuslineFlag()}
-set statusline+=%*
-let g:airline_section_a = airline#section#create(['mode'])
-let g:airline_section_b = airline#section#create(['branch'])
+if s:has_plugin('vim-airline')
+  let g:airline_section_a = airline#section#create(['mode'])
+  let g:airline_section_b = airline#section#create(['branch'])
+endif
 let g:airline#extensions#tabline#enabled = 1
