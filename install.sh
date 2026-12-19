@@ -151,4 +151,4 @@ if [ "${1:-}" = --packages ]; then
 fi
 link_dotfiles
 
-say "done. Open a new terminal, then run :PlugInstall in nvim."
+say "done. Open a new terminal (nvim installs its plugins on first start)."
